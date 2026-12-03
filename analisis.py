@@ -26,6 +26,15 @@ print("Duplicados por numero de factura:", dup_factura)
 # Copias exactas: 80
 # Duplicados por numero de factura: 80
 
+# Filas duplicadas: las copias repetidas (sin contar la original), para ver en qué mes caen.
+duplicadas = df[df.duplicated(subset="factura", keep="first")]
+print(duplicadas["fecha"].dt.to_period("M").value_counts())
+# Salida:
+# fecha
+# 2025-03    80
+# Freq: M, Name: count, dtype: int64
+# => las 80 duplicadas están TODAS en marzo 2025.
+
 # --- 3) Limpieza ---
 # Dejamos UNA sola fila por factura (la primera) y borramos las repetidas.
 df = df.drop_duplicates(subset="factura", keep="first")
