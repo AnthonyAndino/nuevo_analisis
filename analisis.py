@@ -109,3 +109,7 @@ print(mensual)
 # 8     2106800   846100
 # 9     2128800  1417400
 # 10    1874300   909200
+
+
+df["mes"] = df["fecha"].dt.month
+df.to_csv("ventas_limpias.csv", index=False)
